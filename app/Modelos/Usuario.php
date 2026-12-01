@@ -27,7 +27,7 @@ namespace App\Modelos;
  *   - Autenticacion y recuperacion: lo que necesita AuthController.
  *   - Gestion (CRUD): lo que necesita UsuarioController (solo admin).
  *
- * Usa la funcion db() de app/Helpers/funciones.php para obtener la conexion PDO.
+ * Usa la funcion db() de app/Funciones/funciones.php para obtener la conexion PDO.
  */
 class Usuario
 {

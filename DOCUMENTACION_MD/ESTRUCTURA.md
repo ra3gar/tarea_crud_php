@@ -7,17 +7,19 @@
 Tarea_CRUD_PHP/
 ├── app/                      La aplicacion (NO accesible por el navegador)
 │   ├── autoload.php          Carga automatica de clases
-│   ├── funciones.php         Ayudas: enlaces, escape, CSRF, permisos, db()
 │   ├── Router.php            Enrutador
-│   ├── Controllers/          Controladores
-│   ├── Models/               Modelos (SQL con PDO)
-│   └── Views/                Vistas (HTML)
+│   ├── Funciones/
+│   │   └── funciones.php     Ayudas: enlaces, escape, CSRF, permisos, db()
+│   ├── Controladores/        Controladores
+│   ├── Modelos/              Modelos (SQL con PDO)
+│   ├── Servicios/            PdfExporter y ExcelExporter
+│   └── Vistas/               Vistas (HTML)
 ├── config/
-│   └── config.php            De donde salen las credenciales
+│   ├── config.php            De donde salen las credenciales
+│   └── preguntas.php         Lista unica de preguntas de seguridad (PREGUNTAS_SEGURIDAD)
 ├── database/                 Esquema, migraciones y seeds
 ├── docker/
 │   └── apache.conf           Apache sirve solo public/
-├── docs/                     Documentacion tecnica (Markdown) + las dos guias HTML
 ├── DOCUMENTACION/            Manuales en Word/PDF, diagramas y capturas
 │   ├── MANUAL_TECNICO_CRUD_INVENTARIO.docx
 │   ├── MANUAL_DE_USUARIO_CRUD_INVENTARIO.docx
@@ -26,6 +28,17 @@ Tarea_CRUD_PHP/
 │   │   ├── capturas/         Capturas reales de la aplicacion
 │   │   └── diagramas/        Diagramas de arquitectura, MVC, ER y Docker
 │   └── _archivo/             Documentacion de la version anterior (ver su LEEME.md)
+├── DOCUMENTACION_MD/         Documentacion oficial local (excluida de git; ver .gitignore)
+│   ├── guia-instalacion.html Manual de instalacion y uso
+│   ├── guia-lectura.html     Guia de lectura del codigo
+│   ├── ARQUITECTURA.md       MVC, flujo, permisos, reglas de negocio
+│   ├── BASE_DATOS.md         Tablas, FK, consultas, historial de cambios
+│   ├── DOCKER.md             Servicios, puertos, volumenes, variables
+│   ├── ESTRUCTURA.md         Este archivo
+│   ├── GUIA_CODIGO.md        Clases, funciones, metodos y validaciones
+│   ├── INSTALACION.md        Puesta en marcha paso a paso
+│   ├── SEGURIDAD.md          Medidas de seguridad y lo que no implementa
+│   └── AUDITORIA/            Informes de auditoria y correcciones
 ├── public/                   RAIZ WEB: lo unico que el navegador alcanza
 │   ├── index.php             Front controller
 │   ├── .htaccess             URLs limpias (opcional)
@@ -62,28 +75,32 @@ simplemente no estan en el camino.
 | Archivo | Que hace |
 |---|---|
 | `autoload.php` | `App\X\Y` -> `app/X/Y.php` |
-| `funciones.php` | 12 funciones en 4 grupos (enlaces, seguridad, permisos, datos/MVC) |
 | `Router.php` | Tabla de rutas, comparacion por segmentos, permisos |
-| `Controllers/AuthController.php` | Login, registro, recuperacion, logout |
-| `Controllers/ProductoController.php` | CRUD de productos y tablero |
-| `Controllers/CategoriaController.php` | Listar, crear y borrar categorias |
-| `Controllers/UsuarioController.php` | Gestion de usuarios (solo admin) |
-| `Models/Producto.php` | Consultas de productos, filtros y metricas |
-| `Models/Categoria.php` | Consultas de categorias |
-| `Models/Usuario.php` | Consultas de usuarios y recuperacion |
-| `Views/layouts/header.php` | Cabecera, menu y avisos |
-| `Views/layouts/footer.php` | Pie y cierre del HTML |
-| `Views/productos/_campos.php` | Campos compartidos por crear y editar |
-| `Views/productos/index.php` | Listado + tablero + filtros |
-| `Views/productos/crear.php` · `editar.php` · `eliminar.php` | Formularios |
-| `Views/categorias/index.php` | Lista y alta de categorias |
-| `Views/auth/login.php` · `registro.php` · `recuperar.php` | Pantallas de acceso |
-| `Views/usuarios/index.php` · `crear.php` · `editar.php` | Panel de usuarios |
+| `Funciones/funciones.php` | 12 funciones en 4 grupos (enlaces, seguridad, permisos, datos/MVC) |
+| `Controladores/AuthController.php` | Login, registro, recuperacion, logout |
+| `Controladores/ProductoController.php` | CRUD de productos y tablero |
+| `Controladores/CategoriaController.php` | Listar, crear y borrar categorias |
+| `Controladores/UsuarioController.php` | Gestion de usuarios (solo admin) |
+| `Controladores/ExportarController.php` | Exportacion a PDF y Excel |
+| `Modelos/Producto.php` | Consultas de productos, filtros y metricas |
+| `Modelos/Categoria.php` | Consultas de categorias |
+| `Modelos/Usuario.php` | Consultas de usuarios y recuperacion |
+| `Servicios/PdfExporter.php` | Genera PDFs con Dompdf |
+| `Servicios/ExcelExporter.php` | Genera hojas Excel con PhpSpreadsheet |
+| `Vistas/layouts/header.php` | Cabecera, menu y avisos |
+| `Vistas/layouts/footer.php` | Pie y cierre del HTML |
+| `Vistas/productos/_campos.php` | Campos compartidos por crear y editar |
+| `Vistas/productos/index.php` | Listado + tablero + filtros |
+| `Vistas/productos/crear.php` · `editar.php` · `eliminar.php` | Formularios |
+| `Vistas/categorias/index.php` | Lista y alta de categorias |
+| `Vistas/auth/login.php` · `registro.php` · `recuperar.php` | Pantallas de acceso |
+| `Vistas/usuarios/index.php` · `crear.php` · `editar.php` | Panel de usuarios |
+| `Vistas/exportar/` | Plantillas HTML que Dompdf convierte a PDF |
 
 ### Base de datos — `database/`
 | Archivo | Que hace |
 |---|---|
-| `schema.sql` | Crea base, tablas, FK y datos de prueba. Re-ejecutable |
+| `schema.sql` | Crea base, tablas, FK y datos de prueba. ATENCION: contiene DROP TABLE |
 | `migracion-01-usuarios-roles.sql` | Migracion de usuarios y roles |
 | `migracion-02-fk-categoria.sql` | Migracion de la clave foranea de categoria |
 | `seed-categorias.sql` | Categorias iniciales |

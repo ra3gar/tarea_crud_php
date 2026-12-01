@@ -3,7 +3,7 @@
 Recorrido por los archivos PHP: que hace cada clase, cada funcion y cada
 metodo, y como se comunican.
 
-## 1. `app/funciones.php` — 12 funciones, 4 grupos
+## 1. `app/Funciones/funciones.php` — 12 funciones, 4 grupos
 
 ### Enlaces
 | Funcion | Recibe | Devuelve | Para que |
@@ -39,7 +39,7 @@ metodo, y como se comunican.
 function vista(string $__viewPath, array $datos = []): void
 {
     extract($datos);
-    require __DIR__ . '/Views/' . $__viewPath . '.php';
+    require dirname(__DIR__) . '/Vistas/' . $__viewPath . '.php';
 }
 ```
 
@@ -106,8 +106,8 @@ borra si `Categoria::enUso()` devuelve 0.
 | `recuperar()` / `procesarRecuperar()` | Dos pasos: paso 1 muestra la pregunta; paso 2 valida la respuesta y cambia la clave |
 | `logout()` | Vacia `$_SESSION` y `session_destroy()` |
 
-La constante `PREGUNTAS` fija las cuatro preguntas posibles, y el registro
-comprueba con `in_array(..., true)` que la enviada sea una de ellas.
+La constante `PREGUNTAS_SEGURIDAD` fija las cuatro preguntas posibles, y el
+registro comprueba con `in_array(..., true)` que la enviada sea una de ellas.
 
 ### `UsuarioController`
 `index()`, `crear()`, `guardar()`, `editar($id)`, `actualizar($id)`,

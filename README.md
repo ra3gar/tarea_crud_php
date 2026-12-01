@@ -12,28 +12,30 @@ Proyecto de la materia **Desarrollo de Aplicaciones Multiplataforma**.
 ## 📖 Empezá por las guías (toda la ayuda está acá)
 
 Este README es solo un índice. **Las instrucciones completas están en las dos
-guías** que viven en la carpeta **`docs/`** del proyecto. Son archivos `.html`:
-para abrirlos, entrá a esa carpeta y **hacé doble clic** — se abren en el
-navegador y **no** necesitan Docker ni el proyecto corriendo.
+guías** que viven en la carpeta **`DOCUMENTACION_MD/`** del proyecto. Son
+archivos `.html`: para abrirlos, entrá a esa carpeta y **hacé doble clic** —
+se abren en el navegador y **no** necesitan Docker ni el proyecto corriendo.
 
 ```
 tarea_crud_php/
-└── docs/
+└── DOCUMENTACION_MD/
     ├── guia-instalacion.html   ← EMPEZÁ POR ESTA
     └── guia-lectura.html
 ```
 
-- **`docs/guia-instalacion.html` — cómo instalarlo y usarlo.** Requisitos,
-  instalación paso a paso (Windows, macOS, Linux), qué es y cuándo configurar el
-  `.env`, el rol de Docker, **el usuario y la contraseña para entrar al
-  sistema**, cómo conectarse a la base de datos (phpMyAdmin y DBeaver) y el
-  desglose de carpetas por capa. Incluye un glosario para quien arranca de cero.
-- **`docs/guia-lectura.html` — cómo entender el código.** La organización MVC,
-  cómo viaja una petición, las tecnologías usadas y los diagramas. Actualizada
-  para la estructura vigente (`app/funciones.php`, `app/autoload.php`,
-  `app/Router.php` y los permisos declarados en `routes/web.php`).
+- **`DOCUMENTACION_MD/guia-instalacion.html` — cómo instalarlo y usarlo.**
+  Requisitos, instalación paso a paso (Windows, macOS, Linux), qué es y cuándo
+  configurar el `.env`, el rol de Docker, **el usuario y la contraseña para
+  entrar al sistema**, cómo conectarse a la base de datos (phpMyAdmin y DBeaver)
+  y el desglose de carpetas por capa. Incluye un glosario para quien arranca de
+  cero.
+- **`DOCUMENTACION_MD/guia-lectura.html` — cómo entender el código.** La
+  organización MVC, cómo viaja una petición, las tecnologías usadas y los
+  diagramas. Actualizada para la estructura vigente (`app/Funciones/funciones.php`,
+  `app/autoload.php`, `app/Router.php` y los permisos declarados en
+  `routes/web.php`).
 
-### 📑 Documentación técnica (Markdown, en `docs/`)
+### 📑 Documentación técnica (Markdown, en `DOCUMENTACION_MD/`)
 
 | Documento | Qué contiene |
 |---|---|
@@ -96,7 +98,7 @@ DOCUMENTACION/
 | Administración BD | phpMyAdmin |
 
 > La estructura de carpetas y la explicación del código están en
-> `docs/ESTRUCTURA.md` y `docs/GUIA_CODIGO.md`.
+> `DOCUMENTACION_MD/ESTRUCTURA.md` y `DOCUMENTACION_MD/GUIA_CODIGO.md`.
 
 ## 🔐 Seguridad y credenciales
 
@@ -106,7 +108,7 @@ si se monta a mano), ambos ignorados por git; se incluyen `.env.example` y
 `secrets.php`) vive **fuera** de `public/`, fuera del alcance del navegador.
 
 El usuario y la contraseña para **entrar al sistema** están documentados en la
-guía de instalación (`docs/guia-instalacion.html`), no en este README.
+guía de instalación (`DOCUMENTACION_MD/guia-instalacion.html`), no en este README.
 
 ---
 

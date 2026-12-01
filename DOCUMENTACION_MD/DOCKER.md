@@ -81,7 +81,7 @@ registros de `php`, no en la pantalla del usuario.
 
 | Que | Donde | Credenciales |
 |---|---|---|
-| La aplicacion | http://localhost:8001 | las del sistema (ver manual) |
+| La aplicacion | http://localhost:8001 | las del sistema (ver `credenciales-pruebas.md`) |
 | phpMyAdmin | http://localhost:8081 | usuario `root`, clave = `DB_PASS` de `.env` |
 | MySQL externo (DBeaver) | `localhost:3307` | usuario `root`, clave = `DB_PASS` |
 

@@ -1,14 +1,15 @@
 <?php
-namespace App\Core;
+namespace App;
 
 // =====================================================================
-//  app/Core/Router.php — El que decide, segun la direccion pedida, que
+//  app/Router.php — El que decide, segun la direccion pedida, que
 //  controlador responde.
 //
-//  Ubicacion en la arquitectura por modulos:
-//    app/Core/        <- componentes transversales del framework casero
-//    app/Modules/     <- cada modulo tiene su Controlador, Modelo y Vistas
-//    app/Helpers/     <- funciones de apoyo compartidas
+//  Ubicacion en la arquitectura MVC:
+//    app/Router.php             <- este archivo (motor de rutas)
+//    app/Controladores/         <- los controladores que ejecuta
+//    app/autoload.php           <- cargador que permite encontrar las clases
+//    routes/web.php             <- tabla de rutas (todas las URLs del sistema)
 //
 //  Que problema resuelve: el navegador pide /productos/5/editar. Alguien
 //  tiene que traducir esa direccion a "ejecutar el metodo editar() del
@@ -22,7 +23,7 @@ namespace App\Core;
 //  Con quien se relaciona:
 //    - routes/web.php              le carga la tabla de rutas
 //    - public/index.php            lo crea y le pide despachar la peticion
-//    - app/Helpers/funciones.php   le presta proteger_sesion() y proteger_admin()
+//    - app/Funciones/funciones.php le presta proteger_sesion() y proteger_admin()
 // =====================================================================
 
 /**

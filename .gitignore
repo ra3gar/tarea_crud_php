@@ -2,8 +2,19 @@
 secrets.php
 .env
 
-# Documentación de contexto: solo local, no va al repositorio
-DOCUMENTACION_MD/
+# Documentacion de contexto: solo local, no va al repositorio.
+# Se versiona unicamente la documentacion tecnica publica.
+# Todo lo demas permanece local y excluido.
+DOCUMENTACION_MD/*
+!DOCUMENTACION_MD/ARQUITECTURA.md
+!DOCUMENTACION_MD/BASE_DATOS.md
+!DOCUMENTACION_MD/DOCKER.md
+!DOCUMENTACION_MD/ESTRUCTURA.md
+!DOCUMENTACION_MD/GUIA_CODIGO.md
+!DOCUMENTACION_MD/INSTALACION.md
+!DOCUMENTACION_MD/SEGURIDAD.md
+!DOCUMENTACION_MD/guia-instalacion.html
+!DOCUMENTACION_MD/guia-lectura.html
 
 # Archivos del sistema operativo
 .DS_Store

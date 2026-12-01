@@ -1,20 +1,24 @@
 <?php
 // =====================================================================
-//  app/Core/autoload.php — El "bibliotecario" del proyecto.
+//  app/autoload.php — El "bibliotecario" del proyecto.
 //
-//  Ubicacion en la arquitectura por modulos:
-//    app/Core/autoload.php  <- se carga una sola vez desde public/index.php
+//  Ubicacion en la arquitectura MVC:
+//    app/autoload.php  <- se carga una sola vez desde public/index.php
 //
 //  Que problema resuelve: cuando el codigo menciona una clase
-//  (por ejemplo App\Modules\Productos\Producto), PHP necesita saber
+//  (por ejemplo App\Controladores\ProductoController), PHP necesita saber
 //  en que archivo esta definida. Sin este archivo habria que escribir
-//  un require por cada clase en cada archivo que la use.
+//  un "require" por cada clase en cada archivo que la use.
 //
-//  Como lo resuelve: con una regla unica. El namespace App\ corresponde
-//  a la carpeta app/, por lo que:
-//    App\Modules\Productos\Producto  ->  app/Modules/Productos/Producto.php
-//    App\Core\Router                 ->  app/Core/Router.php
-//    App\Helpers\funciones           ->  app/Helpers/funciones.php
+//  Como lo resuelve: con una regla unica de correspondencia:
+//    El prefijo "App\" corresponde a la carpeta app/, asi:
+//
+//    App\Controladores\ProductoController  ->  app/Controladores/ProductoController.php
+//    App\Modelos\Producto                  ->  app/Modelos/Producto.php
+//    App\Servicios\PdfExporter             ->  app/Servicios/PdfExporter.php
+//    App\Router                            ->  app/Router.php
+//
+//  La regla es simple: quitar "App\", reemplazar "\" por "/" y agregar ".php".
 //
 //  Por que no Composer: para una regla de una linea no hace falta una
 //  herramienta externa. Asi el proyecto no tiene dependencias y el
@@ -31,15 +35,15 @@
  * PHP la invoca automaticamente cada vez que encuentra una clase que todavia
  * no esta en memoria, pasandole el nombre completo de la clase como argumento.
  *
- * Ejemplo paso a paso con App\Modules\Productos\Producto:
- *   1. Verificar que empieza con "App\"     -> si, continuamos
- *   2. Quitar el prefijo "App\"             -> "Modules\Productos\Producto"
- *   3. Reemplazar \ por /                   -> "Modules/Productos/Producto"
- *   4. Construir la ruta completa al archivo -> app/Modules/Productos/Producto.php
+ * Ejemplo paso a paso con App\Controladores\ProductoController:
+ *   1. Verificar que empieza con "App\"         -> si, continuamos
+ *   2. Quitar el prefijo "App\"                 -> "Controladores\ProductoController"
+ *   3. Reemplazar \ por /                       -> "Controladores/ProductoController"
+ *   4. Construir la ruta completa al archivo    -> app/Controladores/ProductoController.php
  *   5. Si el archivo existe, cargarlo con require
  *
  * @param string $clase Nombre completo de la clase con namespace
- *                      (ej. "App\Modules\Productos\ProductoController").
+ *                      (ej. "App\Controladores\ProductoController").
  * @return void
  */
 spl_autoload_register(function (string $clase): void {
@@ -53,11 +57,12 @@ spl_autoload_register(function (string $clase): void {
     }
 
     // Quitar el prefijo "App\" para quedarnos solo con la ruta relativa
-    // Ej: "App\Modules\Productos\Producto" -> "Modules\Productos\Producto"
+    // Ej: "App\Controladores\ProductoController" -> "Controladores\ProductoController"
     $relativo = substr($clase, strlen($prefijo));
 
-    // La raiz de la aplicacion es app/, un nivel arriba de este archivo (Core/)
-    $raizApp = dirname(__DIR__); // apunta a app/
+    // La raiz de la aplicacion es app/, que es el mismo directorio donde
+    // vive este archivo (app/autoload.php -> __DIR__ apunta a app/)
+    $raizApp = __DIR__;
 
     // Convertir separadores de namespace (\) a separadores de ruta (/)
     // y agregar la extension .php

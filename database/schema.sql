@@ -2,7 +2,7 @@
 --  Proyecto : Tarea CRUD PHP  (Inventario de productos)
 --  Archivo  : schema.sql
 --  Que hace : crea la base, las tablas y datos de prueba, TODO de una vez.
---  Re-ejecutable: se puede correr varias veces sin romper nada.
+--  ATENCION: contiene DROP TABLE — destruye todos los datos al re-ejecutarse.
 -- =====================================================================
 
 -- 1) Crear la base de datos SOLO si no existe (utf8mb4 = tildes, n, emojis).
@@ -68,8 +68,7 @@ CREATE TABLE usuarios (
 -- Usuario ADMINISTRADOR inicial, sembrado desde el arranque del sistema
 -- (asi toda instalacion nueva nace ya con un administrador).
 --   Login:       admin
---   Contrasena:  Inicio01a   (abajo va su hash bcrypt; la clave NUNCA va en texto)
---   Pregunta de seguridad: "En que ciudad naciste?"   Respuesta: admin
+--   (credenciales documentadas en DOCUMENTACION_MD/credenciales-pruebas.md, excluido de git)
 -- Los hashes se generaron con password_hash() de PHP. El resto de los usuarios
 -- se crean desde la pagina de REGISTRO o desde el panel de Usuarios.
 INSERT INTO usuarios (usuario, nombre, apellido, rol, password_hash, pregunta, respuesta_hash) VALUES

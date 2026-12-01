@@ -40,22 +40,6 @@ use App\Modelos\Usuario;
  */
 class AuthController
 {
-    /**
-     * Lista fija de preguntas de seguridad que el sistema ofrece al registrarse.
-     *
-     * Son preguntas cuya respuesta el usuario recuerda facilmente pero que un
-     * atacante no puede adivinar buscando en redes sociales. La lista es fija
-     * para no complicar el formulario con un campo de texto libre.
-     *
-     * @var string[]
-     */
-    private const PREGUNTAS = [
-        'Cual es el nombre de tu primera mascota?',
-        'En que ciudad naciste?',
-        'Cual es el nombre de tu primera escuela?',
-        'Cual es el segundo nombre de tu mama?',
-    ];
-
     // ---- Vistas de inicio de sesion ----
 
     /**
@@ -140,7 +124,7 @@ class AuthController
             'nombre'    => '',
             'apellido'  => '',
             'pregunta'  => '',
-            'preguntas' => self::PREGUNTAS,
+            'preguntas' => PREGUNTAS_SEGURIDAD,
         ]);
     }
 
@@ -174,7 +158,7 @@ class AuthController
         if ($usuario === '')                                    $errores[] = 'El usuario es obligatorio.';
         if (strlen($pass) < 6)                                 $errores[] = 'La contrasena debe tener al menos 6 caracteres.';
         if ($pass !== $pass2)                                  $errores[] = 'Las contrasenas no coinciden.';
-        if (!in_array($pregunta, self::PREGUNTAS, true))       $errores[] = 'Elegi una pregunta de seguridad.';
+        if (!in_array($pregunta, PREGUNTAS_SEGURIDAD, true))    $errores[] = 'Elegi una pregunta de seguridad.';
         if ($respuesta === '')                                  $errores[] = 'La respuesta de seguridad es obligatoria.';
         if (!$errores && Usuario::existe($usuario))            $errores[] = 'Ese usuario ya esta registrado. Elegi otro.';
 
@@ -186,7 +170,7 @@ class AuthController
                 'nombre'    => $nombre,
                 'apellido'  => $apellido,
                 'pregunta'  => $pregunta,
-                'preguntas' => self::PREGUNTAS,
+                'preguntas' => PREGUNTAS_SEGURIDAD,
             ]);
             return;
         }

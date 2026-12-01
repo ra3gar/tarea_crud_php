@@ -1,3 +1,8 @@
+---
+name: arquitectura
+description: Estructura MVC, flujo de petición, permisos, componentes y reglas de negocio.
+---
+
 # Arquitectura — Tarea CRUD PHP (Sistema de inventario)
 
 Aplicacion de inventario en **PHP nativo**, sin framework, con patron **MVC
@@ -18,7 +23,7 @@ NAVEGADOR
     v
 public/index.php          FRONT CONTROLLER
     |   1. session_start()
-    |   2. carga app/autoload.php y app/funciones.php
+    |   2. carga app/autoload.php y app/Funciones/funciones.php
     |   3. si es POST -> verificar_csrf()
     |   4. carga routes/web.php en el Router
     v
@@ -45,7 +50,7 @@ HTML al NAVEGADOR
 |---|---|---|
 | `public/index.php` | Arrancar sesion, cargar ayudas, verificar CSRF, despachar | No tiene logica de negocio |
 | `app/autoload.php` | Traducir `App\Modelos\Producto` a `app/Modelos/Producto.php` | No carga clases ajenas al namespace `App\` |
-| `app/funciones.php` | Enlaces, escape, CSRF, permisos, conexion, `vista()`, `redirigir()` | No consulta la base ni arma HTML |
+| `app/Funciones/funciones.php` | Enlaces, escape, CSRF, permisos, conexion, `vista()`, `redirigir()` | No consulta la base ni arma HTML |
 | `app/Router.php` | Guardar la tabla de rutas y elegir el controlador | No valida formularios ni toca la base |
 | `app/Controladores/` | Recibir la peticion, validar, coordinar, elegir vista | No escribe SQL ni HTML |
 | `app/Modelos/` | Todas las consultas SQL con PDO preparado | No imprime nada |
@@ -87,7 +92,23 @@ Detalle que conviene no confundir: **categorias requiere `'sesion'`, no
 `'admin'`**. Cualquier usuario autenticado puede crear y borrar categorias; lo
 que esta reservado al administrador es unicamente la gestion de usuarios.
 
-## 5. Flujo completo de ejemplo: editar el producto 5
+## 5. Reglas de negocio
+
+- Rutas de productos, categorias y usuarios son privadas (requieren sesion activa).
+- La seccion Usuarios es ademas solo para administradores.
+- El sistema nace con un admin sembrado; las credenciales se documentan en
+  `DOCUMENTACION_MD/credenciales-pruebas.md` (excluido de git).
+- Si la base estuviera vacia, el primer usuario registrado queda `admin`; los
+  siguientes quedan como `usuario`.
+- Candados de usuarios: no se puede autoeliminarse ni dejar al sistema sin admin.
+- Todo acceso a la base usa PDO + prepared statements (proteccion contra inyeccion SQL).
+- Contrasenas y respuestas de seguridad se guardan hasheadas; la salida se escapa con `e()`.
+- El tablero muestra metricas, un grafico de barras (valor por categoria) y uno
+  de pastel (unidades por categoria), ambos en CSS puro sin JavaScript,
+  y respetan el filtro activo.
+- Estado de stock: 0 = sin stock, menor a 10 = bajo (reflejado con color en la lista).
+
+## 6. Flujo completo de ejemplo: editar el producto 5
 
 1. El navegador pide `GET /index.php/productos/5/editar`.
 2. `index.php` abre sesion, carga ayudas. No es POST: no hay CSRF que verificar.
@@ -104,7 +125,7 @@ que esta reservado al administrador es unicamente la gestion de usuarios.
 10. La vista imprime el formulario, escapando con `e()` e incluyendo
     `csrf_campo()`.
 
-## 6. Comunicacion entre archivos
+## 7. Comunicacion entre archivos
 
 - `index.php` -> `autoload.php`, `funciones.php`, `routes/web.php`, `Router.php`
 - `Router.php` -> `proteger_sesion()` / `proteger_admin()` (de `funciones.php`) y los controladores

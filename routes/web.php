@@ -45,7 +45,7 @@ use App\Controladores\ExportarController;
  *   $registrarRutas = require 'routes/web.php';
  *   $registrarRutas($router);
  */
-return function (App\Core\Router $router): void {
+return function (App\Router $router): void {
 
     // ----------------------------------------------------------------
     // AUTENTICACIÓN — rutas públicas (sin sesión requerida)

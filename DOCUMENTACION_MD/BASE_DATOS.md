@@ -111,8 +111,8 @@ el administrador inicial. Lo ejecuta Docker **solo la primera vez** que se crea
 el volumen (`/docker-entrypoint-initdb.d/`); en los arranques siguientes se
 ignora, asi que los datos no se pierden.
 
-Las credenciales del admin inicial estan en `docs/guia-instalacion.html`, que es
-el manual oficial del sistema. No se repiten aca.
+Las credenciales del admin inicial estan en
+`DOCUMENTACION_MD/credenciales-pruebas.md` (excluido de git). No se repiten aca.
 
 ## 8. Respaldo y restauracion
 
@@ -126,3 +126,18 @@ docker exec -i tarea_crud_mysql mysql -u root -p"$DB_PASS" < respaldo-2026-11-17
 ```
 Guarda los respaldos **fuera de `public/`**. Si quedaran dentro, `apache-deny.conf`
 niega los `.sql` de todos modos, pero lo correcto es que no esten ahi.
+
+## 9. Historial de cambios estructurales
+
+<!-- Migraciones, mas reciente arriba -->
+- 2026-11-15 — FK productos.categoria -> categorias.nombre
+  (`migracion-02-fk-categoria.sql` y `schema.sql`). App guarda NULL cuando no hay categoria.
+- 2026-11-15 — Seed de usuario admin inicial (usuario `admin`, rol admin) en
+  `schema.sql` y en la migracion (INSERT IGNORE). Credenciales en
+  `DOCUMENTACION_MD/credenciales-pruebas.md`.
+- 2026-11-14 — usuarios: se agregan nombre, apellido y rol. Migracion para
+  bases existentes: `database/migracion-01-usuarios-roles.sql` (ALTER TABLE,
+  conserva datos; promueve al usuario mas antiguo a admin). Instalaciones
+  nuevas ya lo traen en schema.sql.
+- 2026-11-13 — Nueva tabla categorias (id, nombre UNIQUE, fecha_creacion) + seed.
+- 2026-10-31 — Creacion inicial: tablas productos y usuarios (`database/schema.sql`).

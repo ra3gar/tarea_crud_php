@@ -7,7 +7,7 @@
 <!-- Fuentes LOCALES, no de un CDN: es el criterio del proyecto.
      La ruta relativa funciona tanto servida por Apache como abriendo
      este archivo directamente desde el disco. -->
-<link href="../assets/fonts/fuentes.css" rel="stylesheet">
+<link href="../public/assets/fonts/fuentes.css" rel="stylesheet">
 <style>
   :root{
     --ink:#152238; --ink-2:#1f3252;
@@ -260,7 +260,7 @@
     <circle cx="684" cy="158" r="15" fill="#e4f5ec" stroke="#157f52" stroke-width="1.8"/>
     <path d="M677,158 l5,5 10,-11" fill="none" stroke="#157f52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
-  <p>Dónde se usa: la función <code class="inline">db()</code> de <code class="inline">app/funciones.php</code> abre la conexión; todos los
+  <p>Dónde se usa: la función <code class="inline">db()</code> de <code class="inline">app/Funciones/funciones.php</code> abre la conexión; todos los
      métodos en <code class="inline">app/Modelos/</code> usan PDO para hacer sus consultas.</p>
 
   <h3>La API de contraseñas: guardar sin ver</h3>
@@ -323,7 +323,7 @@
         código secreto de la sesión para evitar que alguien que robó una cookie vieja pueda
         usarla.</li>
   </ul>
-  <p>Dónde se usa: <code class="inline">proteger_sesion()</code>, en <code class="inline">app/funciones.php</code>,
+  <p>Dónde se usa: <code class="inline">proteger_sesion()</code>, en <code class="inline">app/Funciones/funciones.php</code>,
      revisa la sesión en cada petición protegida; <code class="inline">app/Controladores/AuthController.php</code> la crea
      al entrar (regenerando el id, para evitar fijación de sesión) y la destruye al salir.</p>
 </section>
@@ -408,7 +408,7 @@
   </div>
   <h3>La cara visible (<code class="inline">public/</code>)</h3>
   <ul>
-    <li><code class="inline">public/index.php</code> — el <em>front controller</em>: la ÚNICA puerta de entrada del sitio. Hace cinco cosas, siempre en el mismo orden: arranca la sesión, carga <code class="inline">app/autoload.php</code> (que trae cada clase cuando se la usa, sin includes a mano) y <code class="inline">app/funciones.php</code>, verifica el token CSRF si la petición es POST, arma el Router con las rutas de <code class="inline">routes/web.php</code>, y le pasa la dirección pedida.</li>
+    <li><code class="inline">public/index.php</code> — el <em>front controller</em>: la ÚNICA puerta de entrada del sitio. Hace cinco cosas, siempre en el mismo orden: arranca la sesión, carga <code class="inline">app/autoload.php</code> (que trae cada clase cuando se la usa, sin includes a mano) y <code class="inline">app/Funciones/funciones.php</code>, verifica el token CSRF si la petición es POST, arma el Router con las rutas de <code class="inline">routes/web.php</code>, y le pasa la dirección pedida.</li>
     <li><code class="inline">public/assets/css/bootstrap.min.css</code> — Bootstrap 5 completo, servido localmente (sin CDN).</li>
     <li><code class="inline">public/assets/css/estilo.css</code> — el tema propio: variables de color, barra de navegación, tarjetas, gráficos. Se carga último para pisar lo de Bootstrap.</li>
     <li><code class="inline">public/assets/fonts/fuentes.css</code> — declara las dos tipografías del proyecto (<em>Inter</em> y <em>Space Grotesk</em>) como fuentes locales con <code class="inline">@font-face</code>.</li>
@@ -423,7 +423,7 @@
   <ul>
     <li><code class="inline">app/autoload.php</code> — registra el autoloader con una sola regla: el namespace <code class="inline">App\</code> corresponde a la carpeta <code class="inline">app/</code>, así que <code class="inline">App\Modelos\Producto</code> se busca en <code class="inline">app/Modelos/Producto.php</code>. Sin Composer y sin configuración.</li>
     <li><code class="inline">app/Router.php</code> — la única clase del núcleo, porque es la única pieza que necesita <strong>guardar estado</strong>: la tabla de rutas. <code class="inline">agregar()</code> la llena y <code class="inline">despachar()</code> la consulta, compara la dirección pedida pedazo por pedazo, aplica el permiso declarado y recién entonces instancia el controlador.</li>
-    <li><code class="inline">app/funciones.php</code> — doce funciones sueltas que usa todo el proyecto, en cuatro grupos:
+    <li><code class="inline">app/Funciones/funciones.php</code> — doce funciones sueltas que usa todo el proyecto, en cuatro grupos:
       <ul>
         <li><strong>Enlaces</strong>: <code class="inline">base_path()</code>, <code class="inline">url()</code>, <code class="inline">asset()</code>.</li>
         <li><strong>Seguridad</strong>: <code class="inline">e()</code> (escapa HTML), <code class="inline">csrf_token()</code>, <code class="inline">csrf_campo()</code>, <code class="inline">verificar_csrf()</code>.</li>
@@ -477,7 +477,7 @@
      ruta se <strong>declara</strong> en <code class="inline">routes/web.php</code>, como cuarto parámetro
      de <code class="inline">agregar()</code>, y el Router corre el guardia que corresponda
      <strong>antes</strong> de instanciar el controlador. Las dos funciones viven en
-     <code class="inline">app/funciones.php</code>:</p>
+     <code class="inline">app/Funciones/funciones.php</code>:</p>
   <ul>
     <li><code class="inline">proteger_sesion()</code> — comprueba que exista <code class="inline">$_SESSION['usuario_id']</code>. Si no hay sesión, manda al login y corta.</li>
     <li><code class="inline">proteger_admin()</code> — comprueba que <code class="inline">$_SESSION['rol']</code> sea <code class="inline">admin</code>. Si no lo es, deja un aviso en <code class="inline">$_SESSION['mensaje']</code> y redirige a <strong>Productos</strong>. No devuelve 403: el usuario ya está autenticado, simplemente no le alcanza el rol.</li>
@@ -548,10 +548,10 @@
     <li><code class="inline">docker/apache.conf</code> — configuración del VirtualHost de Apache dentro del contenedor: define <code class="inline">public/</code> como la raíz web (<code class="inline">DocumentRoot</code>) y habilita el <code class="inline">AllowOverride All</code> necesario para que funcione el <code class="inline">.htaccess</code>.</li>
   </ul>
 
-  <h3>Las guías y el README (<code class="inline">docs/</code>)</h3>
+  <h3>Las guías y el README (<code class="inline">DOCUMENTACION_MD/</code>)</h3>
   <ul>
-    <li><code class="inline">docs/guia-lectura.html</code> — este mismo archivo: el mapa del proyecto.</li>
-    <li><code class="inline">docs/guia-instalacion.html</code> — paso a paso para clonar el repositorio y levantar el stack Docker desde cero.</li>
+    <li><code class="inline">DOCUMENTACION_MD/guia-lectura.html</code> — este mismo archivo: el mapa del proyecto.</li>
+    <li><code class="inline">DOCUMENTACION_MD/guia-instalacion.html</code> — paso a paso para clonar el repositorio y levantar el stack Docker desde cero.</li>
     <li><code class="inline">README.md</code> — índice del repositorio en GitHub: qué es el proyecto, tecnologías, estructura y cómo arrancar.</li>
   </ul>
 
@@ -563,7 +563,7 @@
   <ol>
     <li>El <strong>navegador</strong> pide una dirección, por ejemplo <code class="inline">/index.php/productos</code>.</li>
     <li><strong>Apache</strong> sirve <code class="inline">public/index.php</code> (la raíz web es <code class="inline">public/</code>).</li>
-    <li>El <strong>front controller</strong> arranca la sesión, carga <code class="inline">app/autoload.php</code> y <code class="inline">app/funciones.php</code>, y —solo si la petición es POST— corre <code class="inline">verificar_csrf()</code>. Después crea el <em>Router</em> y le carga las rutas de <code class="inline">routes/web.php</code>.</li>
+    <li>El <strong>front controller</strong> arranca la sesión, carga <code class="inline">app/autoload.php</code> y <code class="inline">app/Funciones/funciones.php</code>, y —solo si la petición es POST— corre <code class="inline">verificar_csrf()</code>. Después crea el <em>Router</em> y le carga las rutas de <code class="inline">routes/web.php</code>.</li>
     <li>La dirección pedida sale de <code class="inline">$_SERVER['PATH_INFO']</code>: la parte que va después de <code class="inline">index.php</code>. Si no hay nada, queda <code class="inline">/</code>.</li>
     <li>El <strong>Router</strong> busca la ruta que coincide, partiéndola en pedazos y comparándolos uno a uno. Según el permiso declarado para esa ruta, corre <code class="inline">proteger_sesion()</code> y/o <code class="inline">proteger_admin()</code>. Sin sesión, manda al login.</li>
     <li>El Router crea el <strong>controlador</strong> y llama a su método (ej. <code class="inline">ProductoController::index</code>).</li>

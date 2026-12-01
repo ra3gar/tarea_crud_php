@@ -29,9 +29,9 @@ cual, se ejecutaria en el navegador de quien mire la lista.
 tambien escapa comillas, necesario cuando el texto va dentro de un atributo
 (`value="..."`).
 
-**Donde**: `app/funciones.php` y todas las vistas.
+**Donde**: `app/Funciones/funciones.php` y todas las vistas.
 
-## 3. CSRF — token por sesion (NUEVO en esta version)
+## 3. CSRF — token por sesion
 
 **El problema**: un sitio malicioso puede tener un formulario escondido que
 apunte a este sistema. Si el usuario tiene la sesion abierta y visita ese sitio,
@@ -126,7 +126,7 @@ funciones distintas:
 
 | Capa | Donde | Para que sirve |
 |---|---|---|
-| Navegador | `required`, `type="number"`, `min="0"` en `Views/productos/_campos.php` | Comodidad: avisa al instante, sin ida y vuelta al servidor |
+| Navegador | `required`, `type="number"`, `min="0"` en `Vistas/productos/_campos.php` | Comodidad: avisa al instante, sin ida y vuelta al servidor |
 | Servidor | `Producto::validar()` | **La defensa real**: nombre no vacio, precio y stock numericos y `>= 0` |
 
 La capa del navegador se puede saltar (basta con desactivar JavaScript, usar
@@ -149,8 +149,8 @@ si existe.
 
 **Primera linea — estructural**: Apache sirve solo `public/`
 (`docker/apache.conf`). `app/`, `config/`, `secrets.php`, `database/` y
-`docs/` **no estan** en la carpeta servida. No es una regla que se pueda
-desactivar: no estan en el camino.
+`DOCUMENTACION_MD/` **no estan** en la carpeta servida. No es una regla que se
+pueda desactivar: no estan en el camino.
 
 **Segunda linea — por si acaso** (`apache-deny.conf`, cargado en Apache):
 - todo archivo que empiece con `.` (incluye `.env`)
@@ -164,6 +164,8 @@ desactivar: no estan en el camino.
   `secrets.php`.
 - `.env` y `secrets.php` estan en `.gitignore`. Se versionan solo las
   plantillas `.env.example` y `secrets.example.php`.
+- `DOCUMENTACION_MD/` esta en `.gitignore`: ningun documento de trabajo local
+  entra al historial del repositorio.
 - Ninguna clave aparece en el codigo ni en esta documentacion.
 
 ## 11. Lo que este proyecto NO implementa

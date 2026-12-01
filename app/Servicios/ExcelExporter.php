@@ -215,7 +215,7 @@ class ExcelExporter
      */
     private static function rellenarUsuarios($hoja, array $usuarios): int
     {
-        $encabezados = ['ID', 'Nombre', 'Apellido', 'Correo electrónico', 'Rol', 'Fecha de registro'];
+        $encabezados = ['ID', 'Nombre', 'Apellido', 'Usuario (login)', 'Rol', 'Fecha de registro'];
         self::escribirEncabezados($hoja, $encabezados);
 
         $fila = 2;
@@ -223,7 +223,7 @@ class ExcelExporter
             $hoja->setCellValue('A' . $fila, $u['id']);
             $hoja->setCellValue('B' . $fila, $u['nombre']);
             $hoja->setCellValue('C' . $fila, $u['apellido']);
-            $hoja->setCellValue('D' . $fila, $u['correo']);
+            $hoja->setCellValue('D' . $fila, $u['usuario']);
             $hoja->setCellValue('E' . $fila, $u['rol']);
             $hoja->setCellValue('F' . $fila, $u['fecha_creacion'] ?? '');
 

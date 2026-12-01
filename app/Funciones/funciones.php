@@ -1,11 +1,14 @@
 <?php
 // =====================================================================
-//  app/Helpers/funciones.php — Las ayudas cortas que usa TODO el proyecto.
+//  app/Funciones/funciones.php — Las ayudas cortas que usa TODO el proyecto.
 //
-//  Ubicacion en la arquitectura por modulos:
-//    app/Helpers/  <- funciones compartidas entre todos los modulos
-//    app/Core/     <- motor del framework (Router, autoload)
-//    app/Modules/  <- cada modulo con su Controlador, Modelo y Vistas
+//  Ubicacion en la arquitectura MVC:
+//    app/Funciones/funciones.php  <- funciones compartidas (este archivo)
+//    app/Router.php               <- motor de rutas
+//    app/autoload.php             <- cargador de clases
+//    app/Controladores/           <- controladores
+//    app/Modelos/                 <- modelos
+//    app/Vistas/                  <- plantillas HTML
 //
 //  Que es: un solo archivo con funciones sueltas y directas. No es una
 //  clase porque ninguna de estas ayudas necesita guardar estado ni
@@ -18,15 +21,16 @@
 //  ahi queda disponible en controladores, modelos y vistas.
 //
 //  Que contiene, en cuatro grupos:
-//    1. Enlaces  : base_path(), url(), asset()
-//    2. Seguridad: e(), csrf_token(), csrf_campo(), verificar_csrf()
-//    3. Permisos : proteger_sesion(), proteger_admin()
-//    4. Datos/MVC: db(), vista(), redirigir()
+//    1. Rutas y direcciones : base_path(), url(), asset()
+//    2. Seguridad y sesiones: e(), csrf_token(), csrf_campo(), verificar_csrf(),
+//                             proteger_sesion(), proteger_admin()
+//    3. Conexion a la base  : db()
+//    4. Vistas y redireccs  : vista(), redirigir()
 // =====================================================================
 
 
 // ---------------------------------------------------------------------
-//  1. ENLACES
+//  1. RUTAS Y DIRECCIONES
 // ---------------------------------------------------------------------
 
 /**
@@ -79,7 +83,7 @@ function asset(string $ruta): string
 
 
 // ---------------------------------------------------------------------
-//  2. SEGURIDAD DE LO QUE SE MUESTRA Y DE LO QUE SE ENVIA
+//  2. SEGURIDAD Y SESIONES
 // ---------------------------------------------------------------------
 
 /**
@@ -169,15 +173,10 @@ function verificar_csrf(): void
     }
 }
 
-
-// ---------------------------------------------------------------------
-//  3. PERMISOS DE ACCESO
-// ---------------------------------------------------------------------
-
 /**
  * Exige que haya una sesion iniciada. Si no la hay, redirige al login.
  *
- * Quien la llama: el Router (app/Core/Router.php) cuando la ruta fue
+ * Quien la llama: el Router (app/Router.php) cuando la ruta fue
  * registrada con permiso 'sesion' o 'admin' en routes/web.php.
  * Los controladores no necesitan llamarla directamente.
  *
@@ -212,7 +211,7 @@ function proteger_admin(): void
 
 
 // ---------------------------------------------------------------------
-//  4. BASE DE DATOS Y PIEZAS DEL MVC
+//  3. CONEXION A LA BASE DE DATOS
 // ---------------------------------------------------------------------
 
 /**
@@ -265,8 +264,13 @@ function db(): PDO
     return $pdo;
 }
 
+
+// ---------------------------------------------------------------------
+//  4. VISTAS Y REDIRECCIONES
+// ---------------------------------------------------------------------
+
 /**
- * Carga una vista de un modulo y le inyecta los datos que debe mostrar.
+ * Carga una vista y le inyecta los datos que debe mostrar.
  *
  * Esta funcion es la unica puerta por la que un controlador llega al HTML.
  * Los controladores no hacen echo directamente; llaman a vista() y le pasan
@@ -277,11 +281,11 @@ function db(): PDO
  * Es la forma de pasar datos a la vista sin usar variables globales.
  *
  * Resolucion de ruta:
- *   - El primer segmento de $__viewPath debe ser el nombre del modulo con
+ *   - El primer segmento de $__viewPath debe ser el nombre de la seccion con
  *     mayuscula inicial (ej. "Productos/index", "Auth/login").
- *   - Las rutas de layouts compartidos se resuelven desde app/Views/layouts/.
+ *   - Las rutas de layouts compartidos se resuelven desde app/Vistas/layouts/.
  *
- * @param string $__viewPath Ruta relativa a app/Modules/, sin extension .php.
+ * @param string $__viewPath Ruta relativa a app/Vistas/, sin extension .php.
  *                           Ejemplos: "Productos/index", "Usuarios/crear", "Auth/login"
  * @param array  $datos      Variables que la vista necesita, indexadas por nombre.
  * @return void              Imprime el HTML directamente.
@@ -293,6 +297,7 @@ function vista(string $__viewPath, array $datos = []): void
     extract($datos);
 
     // Ruta completa al archivo de vista dentro de app/Vistas/
+    // dirname(__DIR__) apunta a app/ (un nivel arriba de app/Funciones/)
     $__archivo = dirname(__DIR__) . '/Vistas/' . strtolower($__viewPath) . '.php';
 
     require $__archivo;

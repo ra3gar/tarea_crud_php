@@ -28,20 +28,6 @@ use App\Modelos\Usuario;
 
 class UsuarioController
 {
-    /**
-     * Preguntas de seguridad disponibles al crear un usuario.
-     * Deben coincidir exactamente con las del AuthController para que la
-     * recuperación de contraseña funcione correctamente.
-     *
-     * @var string[]
-     */
-    private const PREGUNTAS = [
-        'Cual es el nombre de tu primera mascota?',
-        'En que ciudad naciste?',
-        'Cual es el nombre de tu primera escuela?',
-        'Cual es el segundo nombre de tu mama?',
-    ];
-
     // =========================================================
     // LECTURA
     // =========================================================
@@ -87,7 +73,7 @@ class UsuarioController
                 'rol'      => 'usuario', // rol por defecto al crear
                 'pregunta' => '',
             ],
-            'preguntas' => self::PREGUNTAS,
+            'preguntas' => PREGUNTAS_SEGURIDAD,
             'errores'   => [],
         ]);
     }
@@ -128,7 +114,7 @@ class UsuarioController
         }
 
         // Validar que se eligió una pregunta de seguridad de la lista oficial
-        if (!in_array($d['pregunta'], self::PREGUNTAS, true)) {
+        if (!in_array($d['pregunta'], PREGUNTAS_SEGURIDAD, true)) {
             $errores[] = 'Elige una pregunta de seguridad.';
         }
 
@@ -147,7 +133,7 @@ class UsuarioController
         if ($errores) {
             vista('Usuarios/crear', [
                 'datos'     => $d,
-                'preguntas' => self::PREGUNTAS,
+                'preguntas' => PREGUNTAS_SEGURIDAD,
                 'errores'   => $errores,
             ]);
             return;

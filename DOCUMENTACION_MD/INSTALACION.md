@@ -1,8 +1,8 @@
 # Instalacion y ejecucion
 
 > El manual de uso del sistema, con las credenciales de acceso, es
-> `docs/guia-instalacion.html`. Este archivo es la version resumida en
-> Markdown de la puesta en marcha.
+> `DOCUMENTACION_MD/guia-instalacion.html`. Este archivo es la version resumida
+> en Markdown de la puesta en marcha.
 
 ## 1. Requisitos
 
@@ -57,7 +57,7 @@ docker compose ps
 | MySQL desde un gestor externo | `localhost:3307` |
 
 Las credenciales del administrador inicial estan en
-`docs/guia-instalacion.html`.
+`DOCUMENTACION_MD/guia-instalacion.html` (excluido de git; abrir localmente).
 
 ## 5. Detener
 
